@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sawad K.T. | AI Mentorship & Automation</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBg: '#0a0a0a'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        ::selection {
+            background-color: rgba(16, 185, 129, 0.3); /* emerald-500/30 */
+            color: #a7f3d0; /* emerald-200 */
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #d4d4d8; /* zinc-300 */
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        .video-container iframe {
+            border-radius: 1.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-emerald-500/30 selection:text-emerald-200 relative">
+
+    <!-- Background Ambient Glows -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-emerald-500/10 blur-[150px] rounded-full"></div>
+        <div class="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-teal-500/10 blur-[150px] rounded-full"></div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 bg-transparent py-6">
+        <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                    <i data-lucide="sparkles" class="h-4 w-4 text-[#0a0a0a]"></i>
+                </div>
+                <span class="text-lg font-bold text-white tracking-tight">Sawad K.T.</span>
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition-colors">About</a>
+                <a href="#expertise" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition-colors">Expertise</a>
+                <a href="#mentorship" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition-colors">Mentorship</a>
+                <a href="#programs" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition-colors">Programs</a>
+                <a href="#feedback" class="text-sm font-medium text-zinc-300 hover:text-emerald-400 transition-colors">Feedback</a>
+            </div>
+
+            <!-- Desktop Social Icons & CTA -->
+            <div class="hidden md:flex items-center gap-4">
+                <div class="flex items-center gap-4 mr-2 border-r border-zinc-800 pr-6">
+                    <a href="https://www.instagram.com/sawadkt.ai/" target="_blank" rel="noreferrer" class="text-zinc-400 hover:text-pink-500 transition-colors">
+                        <i data-lucide="instagram" class="h-5 w-5"></i>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61580936154145&sk=reviews" target="_blank" rel="noreferrer" class="text-zinc-400 hover:text-blue-500 transition-colors">
+                        <i data-lucide="facebook" class="h-5 w-5"></i>
+                    </a>
+                </div>
+                <a href="https://wa.me/919656331815?text=Hi%20Sawad%20K.T.,%20I'm%20interested%20in%20your%20AI%20Mentorship%20and%20Automation%20services!" target="_blank" rel="noreferrer" class="px-5 py-2.5 text-sm font-semibold bg-white text-[#0a0a0a] hover:bg-emerald-400 rounded-full transition-all duration-300">
+                    Book Consultation
+                </a>
+            </div>
+
+            <!-- Mobile Social Icons & Toggle (Always Visible on Phones) -->
+            <div class="flex md:hidden items-center gap-1">
+                <a href="https://www.instagram.com/sawadkt.ai/" target="_blank" rel="noreferrer" class="p-2 text-zinc-400 hover:text-pink-500 transition-colors">
+                    <i data-lucide="instagram" class="h-5 w-5"></i>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61580936154145&sk=reviews" target="_blank" rel="noreferrer" class="p-2 text-zinc-400 hover:text-blue-500 transition-colors">
+                    <i data-lucide="facebook" class="h-5 w-5"></i>
+                </a>
+                <button id="mobile-menu-btn" class="p-2 text-zinc-400 hover:text-white ml-2 pl-4 border-l border-zinc-800">
+                    <i data-lucide="menu" class="h-6 w-6 menu-icon"></i>
+                    <i data-lucide="x" class="h-6 w-6 close-icon hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-[#0a0a0a]/95 backdrop-blur-xl border-b border-zinc-800 py-6 px-6 flex-col gap-4 shadow-2xl">
+            <a href="#about" class="mobile-link text-lg font-medium text-white">About</a>
+            <a href="#expertise" class="mobile-link text-lg font-medium text-white">Expertise</a>
+            <a href="#mentorship" class="mobile-link text-lg font-medium text-white">Mentorship</a>
+            <a href="#programs" class="mobile-link text-lg font-medium text-white">Programs</a>
+            <a href="#feedback" class="mobile-link text-lg font-medium text-white">Feedback</a>
+            <a href="#experience" class="mobile-link text-lg font-medium text-white">Experience</a>
+            
+            <div class="flex items-center gap-4 pt-4 pb-2 border-t border-zinc-800/50 mt-2">
+                <a href="https://www.instagram.com/sawadkt.ai/" target="_blank" rel="noreferrer" class="flex-1 flex items-center justify-center gap-2 py-3 bg-zinc-900 rounded-xl text-zinc-300 hover:text-pink-500 hover:bg-zinc-800 transition-all">
+                    <i data-lucide="instagram" class="h-5 w-5"></i> Instagram
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61580936154145&sk=reviews" target="_blank" rel="noreferrer" class="flex-1 flex items-center justify-center gap-2 py-3 bg-zinc-900 rounded-xl text-zinc-300 hover:text-blue-500 hover:bg-zinc-800 transition-all">
+                    <i data-lucide="facebook" class="h-5 w-5"></i> Facebook
+                </a>
+            </div>
+
+            <a href="https://wa.me/919656331815?text=Hi%20Sawad%20K.T.,%20I'm%20interested%20in%20your%20AI%20Mentorship%20and%20Automation%20services!" class="mobile-link w-full px-5 py-3.5 text-center font-bold bg-emerald-500 text-[#0a0a0a] rounded-xl shadow-lg shadow-emerald-500/20">Book Consultation</a>
+        </div>
+    </nav>
+
+    <main class="relative z-10 pt-32 pb-20">
+        
+        <!-- HERO SECTION -->
+        <section id="about" class="max-w-6xl mx-auto px-6 py-12 md:py-24">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="flex flex-col items-start gap-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-emerald-400 text-xs font-mono font-medium">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        ACCEPTING NEW COHORT APPLICATIONS
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-white leading-[1.1]">
+                        Master AI to <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-500 italic pr-2">Generate Income</span> <br/>
+                        & Scale Faster.
+                    </h1>
+                    
+                    <p class="text-lg text-zinc-400 max-w-lg leading-relaxed">
+                        I empower students, professionals, and everyday individuals to learn highly profitable AI skills. For business owners, I build powerful WhatsApp automation systems to scale sales and operations on autopilot.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <a href="https://wa.me/919656331815?text=Hi%20Sawad%20K.T.,%20I'm%20interested%20in%20your%20AI%20Mentorship%20and%20Automation%20services!" target="_blank" rel="noreferrer" class="flex items-center gap-2 px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-[#0a0a0a] font-semibold rounded-full transition-all group shadow-lg shadow-emerald-500/20">
+                            Work with me
+                            <i data-lucide="arrow-right" class="h-4 w-4 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#programs" class="flex items-center gap-2 px-6 py-3.5 bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-800 font-semibold rounded-full transition-all">
+                            Explore Programs
+                        </a>
+                    </div>
+
+                    <!-- Social Proof Stats -->
+                    <div class="flex items-center gap-8 pt-8 border-t border-zinc-800/50 mt-4 w-full">
+                        <div>
+                            <h4 class="text-2xl font-semibold text-white">10k+</h4>
+                            <p class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Students</p>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-semibold text-white">33k+</h4>
+                            <p class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Community</p>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-semibold text-white flex items-center gap-1">4.9 <i data-lucide="star" class="h-4 w-4 fill-emerald-500 text-emerald-500"></i></h4>
+                            <p class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Imagery -->
+                <div class="relative mx-auto md:ml-auto w-full max-w-md aspect-[4/5]">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 to-transparent rounded-3xl transform rotate-3"></div>
+                    <div class="absolute inset-0 bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden relative group shadow-2xl">
+                        <img 
+                            id="profile-img"
+                            src="./image.png" 
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&q=80&w=800&h=1000';"
+                            alt="Sawad K.T." 
+                            class="w-full h-full object-cover opacity-95 group-hover:scale-105 transition-all duration-700"
+                        />
+                        
+                        <!-- Upload Photo Button (Always Visible) -->
+                        <label class="absolute top-4 right-4 bg-[#0a0a0a]/80 backdrop-blur-md border border-zinc-700 hover:border-emerald-500 p-2.5 rounded-xl text-zinc-300 hover:text-emerald-400 cursor-pointer transition-all z-20 shadow-xl flex items-center gap-2">
+                            <i data-lucide="camera" class="h-4 w-4"></i>
+                            <span class="text-xs font-semibold pr-1">Change Photo</span>
+                            <input type="file" accept="image/*" id="file-upload" class="hidden" />
+                        </label>
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                        <div class="absolute bottom-6 left-6 right-6 pointer-events-none">
+                            <div class="backdrop-blur-md bg-white/5 border border-white/10 p-4 rounded-2xl flex items-center gap-4">
+                                <div class="h-12 w-12 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
+                                    <i data-lucide="quote" class="h-5 w-5 text-emerald-400"></i>
+                                </div>
+                                <p class="text-xs text-zinc-300 font-medium italic">
+                                    "Bridging the gap between complex AI logic and real-world business revenue."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERTISE SECTION -->
+        <section id="expertise" class="max-w-6xl mx-auto px-6 py-24">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-semibold text-white mb-4">Core Competencies</h2>
+                <p class="text-zinc-400 text-sm">Focusing on high-leverage skills that drastically reduce operational costs and create new revenue streams.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Competency 1 -->
+                <div class="bg-zinc-900/50 border border-zinc-800/50 p-8 rounded-3xl hover:bg-zinc-900 hover:border-emerald-500/30 transition-all duration-300 group">
+                    <div class="h-12 w-12 rounded-xl bg-zinc-800 flex items-center justify-center mb-6 group-hover:bg-emerald-500/20 transition-colors">
+                        <i data-lucide="brain-circuit" class="h-6 w-6 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">AI Mentorship</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Empowering individuals to master generative AI tools for high-yield side income and freelance success.</p>
+                </div>
+
+                <!-- Competency 2 -->
+                <div class="bg-zinc-900/50 border border-zinc-800/50 p-8 rounded-3xl hover:bg-zinc-900 hover:border-emerald-500/30 transition-all duration-300 group">
+                    <div class="h-12 w-12 rounded-xl bg-zinc-800 flex items-center justify-center mb-6 group-hover:bg-emerald-500/20 transition-colors">
+                        <i data-lucide="message-square" class="h-6 w-6 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Business Automation</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Deploying intelligent WhatsApp bots and automated CRM workflows to scale 24/7 sales operations.</p>
+                </div>
+
+                <!-- Competency 3 -->
+                <div class="bg-zinc-900/50 border border-zinc-800/50 p-8 rounded-3xl hover:bg-zinc-900 hover:border-emerald-500/30 transition-all duration-300 group">
+                    <div class="h-12 w-12 rounded-xl bg-zinc-800 flex items-center justify-center mb-6 group-hover:bg-emerald-500/20 transition-colors">
+                        <i data-lucide="trending-up" class="h-6 w-6 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Performance Marketing</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Optimizing Meta & Google Ad campaigns using AI-generated creatives for maximum ROAS.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENTORSHIP PERKS & GUARANTEES -->
+        <section id="mentorship" class="bg-emerald-950/10 border-y border-zinc-800/50 py-20 relative overflow-hidden">
+            <div class="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/5 blur-3xl rounded-full pointer-events-none"></div>
+            
+            <div class="max-w-6xl mx-auto px-6 relative z-10">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest font-mono">Why Learn With Me</span>
+                    <h2 class="text-3xl font-semibold text-white mt-3 mb-4">Mentorship Built on Results</h2>
+                    <p class="text-zinc-400 text-sm">Whether you thrive in a group setting or need dedicated 1-on-1 focus, the learning environment is tailored to your success.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-[#0a0a0a]/80 backdrop-blur-md border border-zinc-800 p-6 rounded-2xl flex flex-col items-start hover:border-emerald-500/40 transition-colors">
+                        <div class="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center mb-5 text-emerald-400">
+                            <i data-lucide="users" class="h-5 w-5"></i>
+                        </div>
+                        <h4 class="text-base font-semibold text-white mb-2">Interactive Cohorts</h4>
+                        <p class="text-xs text-zinc-400 leading-relaxed">Join fast-paced weekend batches. Learn alongside peers with active community support and networking.</p>
+                    </div>
+
+                    <div class="bg-[#0a0a0a]/80 backdrop-blur-md border border-zinc-800 p-6 rounded-2xl flex flex-col items-start hover:border-emerald-500/40 transition-colors">
+                        <div class="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center mb-5 text-emerald-400">
+                            <i data-lucide="user" class="h-5 w-5"></i>
+                        </div>
+                        <h4 class="text-base font-semibold text-white mb-2">1-on-1 Private Mentorship</h4>
+                        <p class="text-xs text-zinc-400 leading-relaxed">Tailored private sessions designed specifically for business owners, agency founders, and premium freelancers.</p>
+                    </div>
+
+                    <div class="bg-[#0a0a0a]/80 backdrop-blur-md border border-zinc-800 p-6 rounded-2xl flex flex-col items-start hover:border-emerald-500/40 transition-colors">
+                        <div class="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center mb-5 text-emerald-400">
+                            <i data-lucide="shield-check" class="h-5 w-5"></i>
+                        </div>
+                        <h4 class="text-base font-semibold text-white mb-2">100% Money-Back</h4>
+                        <p class="text-xs text-zinc-400 leading-relaxed">Risk-free learning. If you don't find value in the very first session, get a full refund instantly.</p>
+                    </div>
+
+                    <div class="bg-[#0a0a0a]/80 backdrop-blur-md border border-zinc-800 p-6 rounded-2xl flex flex-col items-start hover:border-emerald-500/40 transition-colors">
+                        <div class="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center mb-5 text-emerald-400">
+                            <i data-lucide="video" class="h-5 w-5"></i>
+                        </div>
+                        <h4 class="text-base font-semibold text-white mb-2">Live & Recorded Access</h4>
+                        <p class="text-xs text-zinc-400 leading-relaxed">Experience real-time interactive classes plus lifetime access to high-definition recordings to review anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PROGRAMS SECTION -->
+        <section id="programs" class="py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                    <div class="max-w-2xl">
+                        <h2 class="text-3xl font-semibold text-white mb-4">Masterclass Programs</h2>
+                        <p class="text-zinc-400 text-sm">Practical, fast-track training cohorts designed for professionals, founders, and ambitious individuals. No filler, just applicable skills.</p>
+                    </div>
+                    <a href="https://wa.me/919656331815" target="_blank" rel="noreferrer" class="text-sm font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-1 shrink-0">
+                        View upcoming batches <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                    </a>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Course 1 -->
+                    <div class="bg-zinc-900/30 border border-zinc-800 p-6 rounded-3xl flex flex-col hover:border-zinc-700 transition-colors relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                        <div class="flex items-center justify-between mb-6 relative z-10">
+                            <div class="p-2.5 bg-zinc-900 rounded-lg text-emerald-400 border border-zinc-800">
+                                <i data-lucide="trending-up" class="h-5 w-5"></i>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-md">4 Weeks</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2 leading-tight relative z-10">Performance Meta Ads with AI</h3>
+                        <p class="text-xs text-zinc-400 mb-6 flex-grow relative z-10">High-ROAS Meta Campaigns optimized with AI for Side Income.</p>
+                        <div class="pt-4 border-t border-zinc-800/50 mt-auto flex items-center justify-between relative z-10">
+                            <span class="text-[11px] text-zinc-500 font-medium uppercase tracking-wider">All Levels</span>
+                            <a href="https://wa.me/919656331815" target="_blank" class="h-8 w-8 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-emerald-500 hover:text-[#0a0a0a] transition-colors border border-zinc-800">
+                                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Course 2 -->
+                    <div class="bg-zinc-900/30 border border-zinc-800 p-6 rounded-3xl flex flex-col hover:border-zinc-700 transition-colors relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                        <div class="flex items-center justify-between mb-6 relative z-10">
+                            <div class="p-2.5 bg-zinc-900 rounded-lg text-emerald-400 border border-zinc-800">
+                                <i data-lucide="layout" class="h-5 w-5"></i>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-md">3 Weeks</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2 leading-tight relative z-10">AI Video & Poster Design</h3>
+                        <p class="text-xs text-zinc-400 mb-6 flex-grow relative z-10">Create viral social content & premium posters in minutes.</p>
+                        <div class="pt-4 border-t border-zinc-800/50 mt-auto flex items-center justify-between relative z-10">
+                            <span class="text-[11px] text-zinc-500 font-medium uppercase tracking-wider">Beginner Friendly</span>
+                            <a href="https://wa.me/919656331815" target="_blank" class="h-8 w-8 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-emerald-500 hover:text-[#0a0a0a] transition-colors border border-zinc-800">
+                                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Course 3 -->
+                    <div class="bg-zinc-900/30 border border-zinc-800 p-6 rounded-3xl flex flex-col hover:border-zinc-700 transition-colors relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                        <div class="flex items-center justify-between mb-6 relative z-10">
+                            <div class="p-2.5 bg-zinc-900 rounded-lg text-emerald-400 border border-zinc-800">
+                                <i data-lucide="briefcase" class="h-5 w-5"></i>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-md">5 Weeks</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2 leading-tight relative z-10">E-Commerce & Dropshipping</h3>
+                        <p class="text-xs text-zinc-400 mb-6 flex-grow relative z-10">Launch automated online stores with zero inventory.</p>
+                        <div class="pt-4 border-t border-zinc-800/50 mt-auto flex items-center justify-between relative z-10">
+                            <span class="text-[11px] text-zinc-500 font-medium uppercase tracking-wider">Intermediate</span>
+                            <a href="https://wa.me/919656331815" target="_blank" class="h-8 w-8 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-emerald-500 hover:text-[#0a0a0a] transition-colors border border-zinc-800">
+                                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Course 4 -->
+                    <div class="bg-zinc-900/30 border border-zinc-800 p-6 rounded-3xl flex flex-col hover:border-zinc-700 transition-colors relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                        <div class="flex items-center justify-between mb-6 relative z-10">
+                            <div class="p-2.5 bg-zinc-900 rounded-lg text-emerald-400 border border-zinc-800">
+                                <i data-lucide="message-square" class="h-5 w-5"></i>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-md">3 Weeks</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2 leading-tight relative z-10">WhatsApp AI Automation</h3>
+                        <p class="text-xs text-zinc-400 mb-6 flex-grow relative z-10">Scale business sales 24/7 with automated lead workflows.</p>
+                        <div class="pt-4 border-t border-zinc-800/50 mt-auto flex items-center justify-between relative z-10">
+                            <span class="text-[11px] text-zinc-500 font-medium uppercase tracking-wider">Business Owners</span>
+                            <a href="https://wa.me/919656331815" target="_blank" class="h-8 w-8 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-emerald-500 hover:text-[#0a0a0a] transition-colors border border-zinc-800">
+                                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HIGHLIGHTS & FEEDBACK SECTION -->
+        <section id="feedback" class="max-w-6xl mx-auto px-6 py-20 bg-zinc-900/30 border-y border-zinc-800/50 rounded-[3rem]">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest font-mono">Proof of Work</span>
+                    <h2 class="text-3xl font-semibold text-white mt-3 mb-4">Highlights & Feedback</h2>
+                    <p class="text-zinc-400 text-sm">Real results, masterclass highlights, and success stories straight from the community.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Video 1 -->
+                <div class="relative aspect-[9/16] bg-[#0a0a0a] border border-zinc-800 rounded-3xl overflow-hidden shadow-lg transition-all duration-300 hover:border-emerald-500/50 group cursor-pointer video-container" onclick="playVideo(this, 'Plamf72ZhGU', 'Automated Business Workflows')">
+                    <img src="https://img.youtube.com/vi/Plamf72ZhGU/hqdefault.jpg" alt="Video Thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent opacity-90 pointer-events-none"></div>
+                    <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <div class="h-16 w-16 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-[#0a0a0a] text-white transition-all duration-300 shadow-xl border border-white/20">
+                            <i data-lucide="play" class="h-7 w-7 ml-1 fill-current stroke-0"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="relative aspect-[9/16] bg-[#0a0a0a] border border-zinc-800 rounded-3xl overflow-hidden shadow-lg transition-all duration-300 hover:border-emerald-500/50 group cursor-pointer video-container" onclick="playVideo(this, '0ptgmJWdWKM', 'Masterclass Highlight')">
+                    <img src="https://img.youtube.com/vi/0ptgmJWdWKM/hqdefault.jpg" alt="Video Thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent opacity-90 pointer-events-none"></div>
+                    <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <div class="h-16 w-16 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-[#0a0a0a] text-white transition-all duration-300 shadow-xl border border-white/20">
+                            <i data-lucide="play" class="h-7 w-7 ml-1 fill-current stroke-0"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="relative aspect-[9/16] bg-[#0a0a0a] border border-zinc-800 rounded-3xl overflow-hidden shadow-lg transition-all duration-300 hover:border-emerald-500/50 group cursor-pointer video-container" onclick="playVideo(this, 'pF3I7jQI8o8', 'Optimization Strategy')">
+                    <img src="https://img.youtube.com/vi/pF3I7jQI8o8/hqdefault.jpg" alt="Video Thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent opacity-90 pointer-events-none"></div>
+                    <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <div class="h-16 w-16 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-[#0a0a0a] text-white transition-all duration-300 shadow-xl border border-white/20">
+                            <i data-lucide="play" class="h-7 w-7 ml-1 fill-current stroke-0"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 4 -->
+                <div class="relative aspect-[9/16] bg-[#0a0a0a] border border-zinc-800 rounded-3xl overflow-hidden shadow-lg transition-all duration-300 hover:border-emerald-500/50 group cursor-pointer video-container" onclick="playVideo(this, 'ux9RzPuLI-4', 'Side Income Scaling')">
+                    <img src="https://img.youtube.com/vi/ux9RzPuLI-4/hqdefault.jpg" alt="Video Thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent opacity-90 pointer-events-none"></div>
+                    <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <div class="h-16 w-16 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-[#0a0a0a] text-white transition-all duration-300 shadow-xl border border-white/20">
+                            <i data-lucide="play" class="h-7 w-7 ml-1 fill-current stroke-0"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EXPERIENCE TIMELINE -->
+        <section id="experience" class="max-w-4xl mx-auto px-6 py-24">
+            <div class="text-center mb-16">
+                <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest font-mono">My Journey</span>
+                <h2 class="text-3xl font-semibold text-white mt-3 mb-4">Professional Experience</h2>
+                <p class="text-zinc-400 text-sm">Engineering logic combined with peak performance marketing strategy.</p>
+            </div>
+
+            <div class="space-y-12 border-l border-zinc-800 pl-8 relative ml-4 md:ml-0">
+                
+                <!-- Exp 1 -->
+                <div class="relative group">
+                    <div class="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-[#0a0a0a] bg-zinc-700 group-hover:bg-emerald-400 transition-colors"></div>
+                    <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-2">
+                        <h3 class="text-xl font-semibold text-white">AI Mentor & Consultant</h3>
+                        <span class="text-sm font-medium text-emerald-400">Qnayds Academy & Consultancies</span>
+                    </div>
+                    <span class="inline-block px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[10px] font-mono rounded mb-4">2023 - Present</span>
+                    <p class="text-zinc-400 text-sm leading-relaxed max-w-2xl">Mentoring professionals on AI-driven performance marketing, generative design, and automation.</p>
+                </div>
+
+                <!-- Exp 2 -->
+                <div class="relative group">
+                    <div class="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-[#0a0a0a] bg-zinc-700 group-hover:bg-emerald-400 transition-colors"></div>
+                    <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-2">
+                        <h3 class="text-xl font-semibold text-white">Founder & CMO</h3>
+                        <span class="text-sm font-medium text-emerald-400">Qnayds Academy</span>
+                    </div>
+                    <span class="inline-block px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[10px] font-mono rounded mb-4">2021 - Present</span>
+                    <p class="text-zinc-400 text-sm leading-relaxed max-w-2xl">Established the academy, training 10,000+ students in e-commerce, digital ads, and automated funnels.</p>
+                </div>
+
+                <!-- Exp 3 -->
+                <div class="relative group">
+                    <div class="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-[#0a0a0a] bg-zinc-700 group-hover:bg-emerald-400 transition-colors"></div>
+                    <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-2">
+                        <h3 class="text-xl font-semibold text-white">B.Tech Engineering</h3>
+                        <span class="text-sm font-medium text-emerald-400">GEC Thrissur</span>
+                    </div>
+                    <span class="inline-block px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[10px] font-mono rounded mb-4">2017 - 2021</span>
+                    <p class="text-zinc-400 text-sm leading-relaxed max-w-2xl">Leveraged engineering logic to model, design, and automate complex software workflows.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="max-w-4xl mx-auto px-6 pt-12">
+            <div class="bg-gradient-to-br from-zinc-900 to-[#0a0a0a] border border-zinc-800 p-10 md:p-16 rounded-[2rem] text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 blur-3xl rounded-full pointer-events-none"></div>
+                
+                <h2 class="text-3xl md:text-4xl font-semibold text-white mb-4 relative z-10">Ready to scale your business?</h2>
+                <p class="text-zinc-400 mb-8 max-w-md mx-auto relative z-10">Whether you need 1-on-1 consultation for automated CRM workflows or want to enroll in the next AI cohort.</p>
+                
+                <a href="https://wa.me/919656331815?text=Hi%20Sawad%20K.T.,%20I'm%20interested%20in%20your%20AI%20Mentorship%20and%20Automation%20services!" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-8 py-4 bg-white hover:bg-emerald-400 text-[#0a0a0a] font-semibold rounded-full transition-all relative z-10 shadow-lg">
+                    <i data-lucide="message-square" class="h-5 w-5"></i>
+                    Chat on WhatsApp
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- AI CHAT WIDGET -->
+    <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <!-- Chat Window -->
+        <div id="chat-window" class="hidden w-[350px] h-[500px] max-h-[80vh] bg-[#0a0a0a] border border-zinc-800 rounded-2xl shadow-2xl flex flex-col mb-4 overflow-hidden origin-bottom-right transition-transform duration-300">
+            <!-- Header -->
+            <div class="p-4 bg-zinc-900 border-b border-zinc-800 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="h-8 w-8 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                        <i data-lucide="bot" class="h-4 w-4 text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-white">Sawad's AI Assistant</h4>
+                        <p class="text-[10px] text-emerald-400 flex items-center gap-1">
+                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Online (Gemini Powered)
+                        </p>
+                    </div>
+                </div>
+                <button id="close-chat" class="text-zinc-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-[#0a0a0a]/50 scroll-smooth text-sm">
+                <!-- Initial Greeting -->
+                <div class="flex justify-start">
+                    <div class="bg-zinc-900 border border-zinc-800 text-zinc-300 p-3 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed shadow-sm">
+                        Hi! I'm the AI assistant for Sawad K.T. Ask me anything about his AI Mentorship cohorts, WhatsApp automation services, or performance marketing strategies!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator (Hidden by default) -->
+            <div id="chat-loading" class="hidden px-4 pb-2">
+                <div class="flex justify-start">
+                    <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-2xl rounded-tl-none flex items-center gap-2">
+                        <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-bounce" style="animation-delay: 0ms;"></div>
+                        <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-bounce" style="animation-delay: 150ms;"></div>
+                        <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-bounce" style="animation-delay: 300ms;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <form id="chat-form" class="p-3 bg-zinc-900 border-t border-zinc-800 flex items-center gap-2">
+                <input 
+                    type="text" 
+                    id="chat-input" 
+                    placeholder="Type your message..." 
+                    class="flex-1 bg-[#0a0a0a] border border-zinc-700 text-white text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-emerald-500 transition-colors"
+                    autocomplete="off"
+                >
+                <button type="submit" class="h-10 w-10 bg-emerald-500 hover:bg-emerald-400 text-[#0a0a0a] rounded-xl flex items-center justify-center transition-colors shrink-0 disabled:opacity-50">
+                    <i data-lucide="send" class="h-4 w-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Toggle Button -->
+        <button id="chat-toggle" class="h-14 w-14 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-[#0a0a0a] flex items-center justify-center shadow-lg hover:shadow-emerald-500/25 hover:scale-105 transition-all relative">
+            <span class="absolute -top-1 -right-1 flex h-4 w-4">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-[#0a0a0a]"></span>
+            </span>
+            <i data-lucide="message-square" class="h-6 w-6 stroke-[2.5]"></i>
+        </button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-zinc-900 bg-[#0a0a0a] pt-16 pb-8 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="h-5 w-5 text-emerald-400"></i>
+                <span class="text-lg font-bold text-white tracking-tight">Sawad K.T.</span>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <a href="https://www.instagram.com/sawadkt.ai/" target="_blank" rel="noreferrer" class="text-zinc-500 hover:text-white transition-colors">
+                    <span class="sr-only">Instagram</span>
+                    <i data-lucide="instagram" class="h-5 w-5"></i>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61580936154145&sk=reviews" target="_blank" rel="noreferrer" class="text-zinc-500 hover:text-white transition-colors">
+                    <span class="sr-only">Facebook</span>
+                    <i data-lucide="facebook" class="h-5 w-5"></i>
+                </a>
+                <a href="https://wa.me/919656331815" target="_blank" rel="noreferrer" class="text-sm font-medium text-zinc-400 hover:text-emerald-400 transition-colors flex items-center gap-1">
+                    Contact <i data-lucide="external-link" class="h-3 w-3"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto mt-12 pt-8 border-t border-zinc-900/50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-xs text-zinc-600 font-mono">
+                &copy; <span id="current-year"></span> Sawad K.T. All rights reserved.
+            </p>
+            <p class="text-xs text-zinc-600 font-mono">
+                Designed for Performance & Growth.
+            </p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITY SCRIPTS -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Set Current Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-[#0a0a0a]/80', 'backdrop-blur-md', 'border-b', 'border-zinc-800/50', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-6');
+                navbar.classList.remove('bg-[#0a0a0a]/80', 'backdrop-blur-md', 'border-b', 'border-zinc-800/50', 'py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.querySelector('.menu-icon');
+        const closeIcon = document.querySelector('.close-icon');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+        }
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Image Upload & LocalStorage Logic (Safely wrapped)
+        try {
+            const profileImg = document.getElementById('profile-img');
+            const fileInput = document.getElementById('file-upload');
+            
+            // Try to load saved image if it exists
+            const savedImage = localStorage.getItem('sawad_profile');
+            if (savedImage && profileImg) {
+                profileImg.src = savedImage;
+            }
+
+            if (fileInput) {
+                fileInput.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onloadend = () => {
+                            if (profileImg) profileImg.src = reader.result;
+                            try {
+                                localStorage.setItem('sawad_profile', reader.result); // Save to browser memory
+                            } catch(err) {
+                                console.warn("Browser blocked saving to local memory.");
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        } catch (error) {
+            console.warn("Storage access restricted in this environment.", error);
+        }
+
+        // Inline Video Player Logic (Attached globally to ensure clicks always work)
+        window.playVideo = function(element, videoId, title) {
+            // Replaces the inner content (thumbnail) with the iframe embed using nocookie domain
+            element.innerHTML = `
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+                    title="${title}"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                    class="absolute inset-0 w-full h-full border-none z-50 bg-black rounded-3xl"
+                ></iframe>
+            `;
+            // Remove the onclick so it doesn't try to load again if they tap around the video
+            element.onclick = null;
+            element.classList.remove('cursor-pointer');
+        };
+
+        // --- GEMINI AI CHATBOT LOGIC ---
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatWindow = document.getElementById('chat-window');
+        const closeChat = document.getElementById('close-chat');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatLoading = document.getElementById('chat-loading');
+        
+        let isChatOpen = false;
+        let chatHistory = []; 
+
+        // System prompt instructs the LLM on its persona and knowledge base
+        const systemInstruction = `You are a friendly, professional AI assistant for Sawad K.T.'s portfolio website. 
+Sawad K.T. is an AI Mentor & Consultant who teaches highly profitable AI skills (Performance Meta Ads, AI Video & Poster Design, E-Commerce Dropshipping, WhatsApp AI Automation) to students, professionals, and common people. He also builds WhatsApp automation systems for business owners.
+His courses have trained 10,000+ students and have a 4.9 rating. He offers interactive cohorts, 1-on-1 private mentorship, and a 100% money-back guarantee.
+Keep your answers concise, helpful, and enthusiastic. Use bullet points if needed. Do not make up prices. If you don't know something, tell them to click the "Book Consultation" button to message Sawad directly on WhatsApp.`;
+
+        // Toggle chat visibility
+        function toggleChat() {
+            isChatOpen = !isChatOpen;
+            if (isChatOpen) {
+                chatWindow.classList.remove('hidden');
+                chatInput.focus();
+                // Scroll to bottom when opened
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } else {
+                chatWindow.classList.add('hidden');
+            }
+        }
+
+        if (chatToggle && closeChat) {
+            chatToggle.addEventListener('click', toggleChat);
+            closeChat.addEventListener('click', toggleChat);
+        }
+
+        // Helper to add a message bubble to the UI
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+            
+            const bubble = document.createElement('div');
+            bubble.className = sender === 'user' 
+                ? 'bg-emerald-500 text-[#0a0a0a] p-3 rounded-2xl rounded-tr-none max-w-[85%] leading-relaxed shadow-sm font-medium'
+                : 'bg-zinc-900 border border-zinc-800 text-zinc-300 p-3 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed shadow-sm whitespace-pre-wrap';
+            
+            bubble.textContent = text;
+            msgDiv.appendChild(bubble);
+            chatMessages.appendChild(msgDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Handle form submission and API Call
+        if (chatForm) {
+            chatForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const userText = chatInput.value.trim();
+                if (!userText) return;
+
+                // 1. Add user message to UI & History
+                appendMessage(userText, 'user');
+                chatInput.value = '';
+                chatHistory.push({ role: "user", parts: [{ text: userText }] });
+
+                // 2. Show loading state
+                chatLoading.classList.remove('hidden');
+                chatForm.querySelector('button').disabled = true;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                try {
+                    // Note: For a real production site, API keys should be called via a secure backend.
+                    // This uses a generic endpoint format for the preview environment.
+                    const apiUrl = `/api/chat`; // Connects to preview server backend
+                    
+                    const payload = {
+                        message: userText,
+                        history: chatHistory
+                    };
+
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+
+                    if (result && result.text) {
+                        appendMessage(result.text, 'model');
+                        chatHistory.push({ role: "model", parts: [{ text: result.text }] });
+                    } else {
+                        throw new Error("No valid response from API");
+                    }
+
+                } catch (error) {
+                    console.error("Chat API Error:", error);
+                    // Provide a graceful fallback if the local API server isn't running
+                    appendMessage("I'm currently running in preview mode without a direct backend connection. However, you can contact Sawad directly using the WhatsApp links above!", 'model');
+                    chatHistory.pop(); // Remove failed message from history
+                } finally {
+                    // Hide loading state
+                    chatLoading.classList.add('hidden');
+                    chatForm.querySelector('button').disabled = false;
+                    chatInput.focus();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
